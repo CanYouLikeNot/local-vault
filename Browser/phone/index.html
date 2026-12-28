@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#213e3f">
+<title>Local Vault</title>
+<link rel="stylesheet" href="/screen.css">
+<script src="/webauthn.js" defer></script><script src="/approve.js" defer></script>
+</head>
+<body>
+<main>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1b3d40"/><rect x="9" y="13" width="14" height="11" rx="2.7" fill="#fbf8ec"/><path d="M12 13v-2a4 4 0 0 1 8 0v2" stroke="#fbf8ec" stroke-width="2" fill="none"/></svg>Local Vault<span id="eyebrow">Private</span></header>
+<section>
+<h1 id="headline">Checking this device…</h1>
+<p id="detail" aria-live="polite">Only the paired browser can approve a request.</p>
+<div id="record" hidden>
+<div id="origin"></div>
+<div id="chooser" hidden><label for="account">Choose your account</label><select id="account" required></select></div>
+<h2 id="alias"></h2>
+<dl><dt>Requested task</dt><dd id="task"></dd><dt>Enabled authentication</dt><dd id="methods"></dd><dt>Access</dt><dd id="duration">One session · Up to 15 minutes</dd></dl>
+</div>
+<div id="pairing" hidden><small>Match on your Mac</small><strong id="match"></strong></div>
+<div id="codeBox" hidden>
+<label for="code">One-time code</label><input type="password" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{4,10}">
+</div>
+<p id="timer"></p>
+<button id="allow" hidden>Approve once</button>
+<button id="deny" class="secondary" hidden>Deny</button>
+<p id="error" role="alert"></p>
+</section>
+<footer>Only approve a task you requested. Keep passwords and codes out of chat.</footer>
+</main>
+</body></html>

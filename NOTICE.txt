@@ -1,0 +1,6 @@
+Copyright 2026 CanYouLikeNot contributors
+This project is licensed under the GNU General Public License, version 3 only.
+It is provided without warranty. See LICENSE.
+Corresponding source for this build: https://github.com/CanYouLikeNot/local-vault/tree/v0.3.0
+
+Third-party software, including Node.js, Lucide, Playwright Core and SimpleWebAuthn, remains subject to its respective licence. See the notices in the application bundle and the dependency lockfile.

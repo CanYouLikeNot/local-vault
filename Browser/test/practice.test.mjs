@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {LoginSession} from '../session.mjs';
+import {practiceOrigin,practiceSite} from '../practice.mjs';
+test('offline practice is limited to the isolated fictional site and the generated account',async t=>{
+  const u='practice@example.test',p=randomBytes(22).toString('hex');
+  const login={username:u,password:p,url:practiceOrigin+'/sign-in'};
+  assert.throws(()=>practiceSite({...login,username:'anyone@example.test'}));
+  assert.throws(()=>practiceSite({...login,url:'https://other.example/sign-in'}));
+  const progress=[],s=new LoginSession(m=>progress.push(m));t.after(()=>s.close());
+  await s.open(login,practiceOrigin,true);
+  assert.equal(s.state,'ready');
+  assert.equal(await s.page.evaluate(()=>navigator.onLine),false);
+  const first=await s.view();
+  const ref=first.actions.find(x=>x.label==='View latest invoice')?.ref;assert.ok(ref);
+  await s.action({action:'click',ref});
+  const second=await s.view();assert.match(second.text,/Invoice total £39\.40/);
+  for(const secret of [p,u])assert.ok(!JSON.stringify([progress,first,second]).includes(secret));
+  await s.close();await assert.rejects(s.view());
+});
