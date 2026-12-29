@@ -25,6 +25,13 @@ mkdir -p "$body/MacOS" "$body/Helpers" "$body/Resources/Browser"
 ditto Assets "$body/Resources/Assets"
 cp Scripts/Info.plist "$body/Info.plist"
 cp .build/release/LocalVault "$body/MacOS/LocalVault"
+# Remove absolute source paths in linker debug records before signing.
+/usr/bin/strip -S "$body/MacOS/LocalVault"
+/usr/bin/swiftc -O -whole-module-optimization -target arm64-apple-macosx14.0 \
+    Sources/LocalVault/UpdateProduct.swift Sources/LocalVault/UpdateRelease.swift \
+    Sources/LocalVault/UpdateStorage.swift Updates/InstallCore.swift Updates/Installer.swift \
+    -o "$body/Helpers/ApplyUpdate"
+/usr/bin/codesign --force --sign - --options runtime --timestamp=none "$body/Helpers/ApplyUpdate"
 cp "$runtime/$nodeTree/bin/node" "$body/Helpers/node"
 cp "$runtime/$nodeTree/LICENSE" "$body/Resources/Node-LICENCE"
 cp Browser/*.mjs Browser/package.json Browser/package-lock.json "$body/Resources/Browser/"

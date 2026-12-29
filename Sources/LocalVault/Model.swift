@@ -85,6 +85,12 @@ struct TaskState: Identifiable {
     private var previousImportRevision:UUID?
     private var armSite:String?
     var isOpen:Bool {records != nil}
+    var idleForUpdate:Bool {
+        installed && !unsafeBuild && !isOpen && !owner.running && checking == nil &&
+        active == nil && browser == nil && !online && !arming && !shelf.armed &&
+        pairingURL == nil && candidate == nil && sheet == nil && reviewID == nil &&
+        !transferBusy && transferState == .empty && pasteboardChange == nil
+    }
     var now:TimeInterval {ProcessInfo.processInfo.systemUptime}
     var all:[Entry] {records?.entries ?? []}
     var shown:[Entry] {
@@ -309,14 +315,18 @@ struct TaskState: Identifiable {
         fresh("Copy the selected password for 20 seconds"){self.copyAfterCheck(entry)}
     }
     private func copyAfterCheck(_ entry:Entry){
-        let p=NSPasteboard.general;p.clearContents()
-        p.setData(Data(),forType:NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType"))
-        p.setString(entry.password,forType:.string);pasteboardChange=p.changeCount
-        let expected=pasteboardChange
-        notice="Copied for 20 seconds. Clipboard managers may retain copies."
+        guard let expected=PasswordPasteboard.write(entry.password,to:.general) else {
+            warning="Could not copy the password. Try again on this Mac."
+            return
+        }
+        pasteboardChange=expected
+        notice="Copied on this Mac for 20 seconds. Clipboard managers may retain copies."
         DispatchQueue.main.asyncAfter(deadline:.now()+20){[weak self] in if self?.pasteboardChange==expected {self?.clearCopy()}}
     }
-    func clearCopy(){let p=NSPasteboard.general;if p.changeCount==pasteboardChange {p.clearContents()};pasteboardChange=nil}
+    func clearCopy(){
+        if let expected=pasteboardChange { PasswordPasteboard.clear(.general,ifUnchanged:expected) }
+        pasteboardChange=nil
+    }
     func cancelReading(){reviewID=nil}
     func checkTransfer(){useTransfer(.inspect)}
     func prepareTransfer(){guard isOpen,transferState == .empty else{return};useTransfer(.create)}

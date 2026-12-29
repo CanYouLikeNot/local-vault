@@ -6,17 +6,25 @@
 
 **[Download Local Vault for Apple silicon](https://github.com/CanYouLikeNot/local-vault/releases/latest)** · [Build and connect Codex](Docs/Verification.md) · [How it works](Docs/Engineering.md) · [Security policy](SECURITY.md)
 
-**Experimental release.** Try the offline practice invoice first. Keep your existing password manager and recovery methods. A signed-in browser can read sensitive pages and perform actions as you. Review the requested task before approving. This project has not had an independent security audit.
+**Experimental release.** Try the offline practice invoice first. Keep your existing password manager and recovery methods. A signed-in browser can read sensitive pages and perform actions as you. The agent may receive private page text. The task description cannot enforce which actions it takes on the approved site. Review each request and require separate confirmation before consequential actions. This project has not had an external security audit.
 
 ![Local Vault showing a fictional account for Orchard Books](Docs/library.png)
 
 ## Install on your Mac
 
-Download **Local-Vault-0.3.0-mac-arm64.zip**, unzip it and move **Local Vault.app** to your Applications folder. The app starts without sample credentials or a preconfigured vault. The picture above uses fictional accounts.
+Download **Local-Vault-0.3.3-mac-arm64.zip**, unzip it and move **Local Vault.app** to your Applications folder. The app starts without sample credentials or a preconfigured vault. The picture above uses fictional accounts.
 
 Use an Apple silicon Mac with macOS 14 or later and Google Chrome. The ZIP includes Node. Optional iPhone approval uses Tailscale and Safari. For Codex, follow the [connection guide](Docs/Verification.md) before requesting a sign-in.
 
 The community build is ad hoc signed and has no Apple notarisation. macOS may block it. You can [build from source](Docs/Verification.md). Existing users should check their encrypted backups before updating.
+
+## Updating Local Vault
+
+**Coming from the public 0.3.0 release?** Check your encrypted backup, quit the previous version and install this ZIP once. Keep the name **Local Vault.app**. If you use a separate development build, follow its own upgrade instructions.
+
+From 0.3.3, finish any sign-in or transfer, eject temporary exports, stop Away mode and lock the editor. Choose **Local Vault → Check for Updates…** or enable **Check for Updates Automatically** for a daily check when the app is active and idle. Checks are opt-in. You choose when to download and restart. Unlock on the Mac afterwards.
+
+[Update privacy, verification and recovery](Updates/README.md)
 
 ## Approve from a Codex chat
 
@@ -27,6 +35,8 @@ After pairing, open **Settings → Ask on my iPhone**. Choose **Include … logi
 3. Compare the full website, task, account and factors. The iPhone label matches the one on the Mac, for example **Apple login 1** or **Google login 2**. If you cannot identify the right account, deny the request. Choose **Approve once** and complete device verification. The private phone page handles any further supported prompts.
 4. Ask Codex to end the session after the task. **Stop session** also revokes further access. A chat reply by itself cannot approve a sign-in.
 
+Copy Password marks the clipboard item as sensitive and local to this Mac. The app clears its own copy after 20 seconds or on lock. Local clipboard managers can retain copies.
+
 The editor may lock after five minutes. Away mode still handles paired phone approvals while the app and private connection are running. After a restart, sleep, account switch or quit, unlock once on the Mac. Imported sign-in URLs used with this option have any query and fragment removed for the request. A site may need a more suitable login page or a manual step. A request can be approved without guaranteeing the site will accept the saved credentials.
 
 **Remove selection** disables these phone-only permissions and preserves individual site confirmations. You can remove a single login in **Edit**. A later bulk selection can include it again. Turn on **Never allow agents** and explicitly exclude a login to keep it out of bulk selections. Future imports and changed login details need a fresh selection. Recovery copies omit these permissions.
@@ -34,7 +44,7 @@ The editor may lock after five minutes. Away mode still handles paired phone app
 ## First use
 
 1. Open **~/Applications/Local Vault.app**. Choose **Create local vault**. Use only the macOS authentication prompt for Touch ID or your Mac password. The verification runs separately and can be cancelled. It expires in 90 seconds. Ignore unrelated password requests. Leave the vault empty during practice.
-2. Connect both devices to Tailscale. In **Settings → Pair iPhone**, approve the Mac prompt. If your existing vault is locked, **Unlock and pair iPhone** requests both steps with one explicit Mac authentication. An existing pairing opens Settings instead of replacing the phone. Either scan the QR code or select **AirDrop to iPhone…** and choose only your own iPhone under **My Devices**. The link and QR expire together in three minutes. In normal Safari, tap **Pair this iPhone**, create the passkey and compare the six digits with your Mac. Confirm on the Mac only if they match. Never post the invitation or numbers in a chat or file. Cancel pairing if the wrong device was selected.
+2. Connect both devices to Tailscale. [Public certificate logs](https://tailscale.com/docs/how-to/set-up-https-certificates) can include your Mac’s full network name. Use a non-identifying device name before enabling HTTPS. The selected chat receives the hostname and temporary approval link. Keep both pairing and approval links private. In **Settings → Pair iPhone**, approve the Mac prompt. If your existing vault is locked, **Unlock and pair iPhone** requests both steps with one explicit Mac authentication. An existing pairing opens Settings instead of replacing the phone. Either scan the QR code or select **AirDrop to iPhone…** and choose only your own iPhone under **My Devices**. The link and QR expire together in three minutes. In normal Safari, tap **Pair this iPhone**, create the passkey and compare the six digits with your Mac. Confirm on the Mac only if they match. Never post the invitation or numbers in a chat or file. Cancel pairing if the wrong device was selected.
 3. Check that **Away mode** is on. Leave the Mac awake, signed into your user account, connected and running Local Vault. Lock the editor with ⌘L. After sleep, switching users, quitting or restarting, unlock locally and check Away mode again.
 4. Use **Copy prompt** on the empty vault screen and paste it in a fresh Codex chat connected to this Mac. Decline once, then send a fresh request to approve.
 

@@ -1,5 +1,11 @@
 # Local Vault 0.3 · Migration and release notes
 
+## Moving from the public 0.3.0 release
+
+Public 0.3.3 introduces signed app updates. It uses the same local vault format. Check the most recent encrypted backup with its matching recovery key before updating. Quit the old app, keep a copy and put the new app in its place. [Review the update checks and recovery steps](../Updates/README.md).
+
+The Copy Password command marks its clipboard item as local to this Mac. The phone setup screens explain that certificate logs can include the network name and that the chosen chat sees the approval link. The browser dependency lock now matches the versions shipped in 0.3.0.
+
 ## Moving from 0.2.3
 
 The previous encrypted vault opens in place with the same Mac check and the existing phone pairing. The optional per-login phone permission starts empty. Verify the installed bundle, then open **Settings → Ask on my iPhone**. Review the included and private counts. **Include … logins** takes a snapshot of the eligible saved versions. It needs another owner check. **Remove selection** revokes that group without changing the individually confirmed websites.

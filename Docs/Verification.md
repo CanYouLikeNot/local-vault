@@ -2,6 +2,10 @@
 
 Use an Apple silicon Mac with macOS 14 or later, the Swift toolchain supplied by Xcode, Node 26, npm and Google Chrome. Install Python 3.11 or newer if using the optional setup script.
 
+## Signed desktop updates
+
+See [release verification, signing and rollback](../Updates/README.md). Run `bash Updates/test.sh` after packaging the app.
+
 ## Run the tests and build
 
 From a fresh checkout, run the following commands. They use synthetic test data. Never put a real vault, recovery key, password export or browser profile in this directory.

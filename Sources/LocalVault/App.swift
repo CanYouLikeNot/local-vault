@@ -23,17 +23,27 @@ final class AppDelegate:NSObject,NSApplicationDelegate{
 struct LocalVaultApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var model=Model()
+    @StateObject private var updates=AppUpdates()
     var body:some Scene{
         Window("Local Vault",id:"main"){
             RootView(m:model)
                 .frame(minWidth:990,minHeight:676)
-                .onAppear{model.begin()}
+                .onAppear{[model] in
+                    model.begin()
+                    guard model.installed,!model.unsafeBuild else {return}
+                    updates.start{[weak model] in model?.idleForUpdate == true}
+                }
                 .background(EditorCloseGuard(onClose:{model.lock()}).frame(width:0,height:0))
                 .onDisappear { if model.isOpen || model.checking != nil { model.lock() } }
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width:1110,height:740)
         .commands{
+            CommandGroup(after:.appInfo){
+                Button("Check for Updates…"){updates.checkNow()}.disabled(updates.running)
+                Toggle("Check for Updates Automatically", isOn:Binding(
+                    get:{updates.automatic}, set:{value in if value != updates.automatic {updates.toggle()}}))
+            }
             CommandGroup(replacing:.newItem){
                 Button("New login"){model.sheet=Modal(.edit,entry:Entry())}.keyboardShortcut("n").disabled(!model.isOpen || model.checking != nil || model.sheet != nil)
                 Button("Import passwords…"){model.tab = .transfer;model.selectExports()}.keyboardShortcut("i").disabled(!model.isOpen || model.checking != nil || model.sheet != nil || model.reviewID != nil || model.transferBusy)

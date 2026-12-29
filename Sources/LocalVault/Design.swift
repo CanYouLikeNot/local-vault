@@ -280,7 +280,7 @@ struct LockedView:View{
                                     Button("Stop away access"){m.stopAway()}.buttonStyle(SecondaryStyle())
                                 }
                             }else{
-                                SettingLine("iPhone setup","Start a private invitation or check an existing phone. Pairing needs your confirmation."){
+                                SettingLine("iPhone setup","Tailscale HTTPS can list this Mac’s network name in public certificate logs. Your chosen chat receives the private approval link."){
                                     Button("Unlock and pair iPhone"){m.unlock(startingPairing:true)}
                                         .buttonStyle(SecondaryStyle()).disabled(m.unsafeBuild || !m.ready || m.active != nil || m.arming)
                                 }

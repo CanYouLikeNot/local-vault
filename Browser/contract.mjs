@@ -43,7 +43,7 @@ export function rpc(method,p,id,init){
     case 'initialize': {
       const supported=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
       return {protocolVersion:supported.includes(p?.protocolVersion)?p.protocolVersion:supported[0],capabilities:{tools:{listChanged:false}},
-        serverInfo:{name:'local-vault',version:'0.3.0'},instructions:'Always request one sign-in per task and account. Omit the alias so the owner can choose privately on the paired phone. Present the private HTTPS approval link to the owner and wait. Never put passwords or MFA codes in chat. On needs_owner, use the private approval page. End the session as soon as the task is done.'};
+        serverInfo:{name:'local-vault',version:'0.3.3'},instructions:'Always request one sign-in per task and account. Omit the alias so the owner can choose privately on the paired phone. Present the private HTTPS approval link to the owner and wait. Never put passwords or MFA codes in chat. On needs_owner, use the private approval page. End the session as soon as the task is done.'};
     }
     case 'ping':return {};
     case 'tools/list':return {tools};

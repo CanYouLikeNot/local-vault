@@ -10,3 +10,11 @@
 .env*
 dist/
 artifacts/
+
+# Keep signing material and release archives out of source control.
+*.key
+*.p12
+*.p8
+*.zip
+*.zip.sha256
+*-updates.json

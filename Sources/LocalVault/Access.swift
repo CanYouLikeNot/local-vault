@@ -115,7 +115,7 @@ struct Preferences:View{
                                     Button("Cancel",role:.cancel){}
                                 }
                         }else{
-                            SettingLine("Approve while you’re away","Use the same Tailscale network. Scan a code once, then approve from a private link in Codex."){
+                            SettingLine("Approve while you’re away","Tailscale HTTPS can list this Mac’s network name in public certificate logs. Your chosen chat receives the private approval link."){
                                 Button("Pair iPhone"){m.pair()}.buttonStyle(PrimaryStyle()).disabled(!m.ready||m.active != nil)
                             }
                         }
